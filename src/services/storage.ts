@@ -1417,6 +1417,18 @@ class StorageService {
     if (!hasIdCard) {
       merged.push({ id: "sc-14", title: "স্টুডেন্ট আইডি", iconName: "GraduationCap", badge: "আইডি কার্ড", color: "from-blue-700 to-indigo-800", target: "idcard", enabled: true });
     }
+    if (!merged.some(s => s.target === 'question-bank')) {
+      merged.push({
+        id: 'sc-question-bank',
+        title: 'প্রশ্ন ব্যাংক',
+        titleEnglish: 'Question Bank',
+        iconName: 'BookMarked',
+        badge: 'AI স্মার্ট',
+        color: 'from-fuchsia-600 to-indigo-700',
+        target: 'question-bank',
+        enabled: true
+      });
+    }
     return merged;
   }
   saveShortcuts(shortcuts: ShortcutItem[]): void {
