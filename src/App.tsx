@@ -694,6 +694,7 @@ export default function App() {
         <GallerySection
           gallery={displayGallery}
         />
+        </>}
       </main>
 
       <Footer
