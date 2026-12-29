@@ -15,6 +15,7 @@ import { GallerySection } from './components/home/GallerySection';
 import { FreeResourcesSection } from './components/home/FreeResourcesSection';
 import { FloatingChatbot } from './components/chatbot/FloatingChatbot';
 import { FloatingToolsSuite } from './components/tools/FloatingToolsSuite';
+import { QuestionBank } from './components/questionBank/QuestionBank';
 
 // Modals
 import { EnrollModal } from './components/modals/EnrollModal';
@@ -31,11 +32,19 @@ export default function App() {
   const [language, setLanguage] = useState<'bn' | 'en'>(() => (localStorage.getItem('bs_site_language') as 'bn' | 'en') || 'bn');
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const [isAdminLoginModalOpen, setIsAdminLoginModalOpen] = useState(false);
+  const [questionBankOpen, setQuestionBankOpen] = useState(false);
 
   // App Data States
   const [settings, setSettings] = useState(() => storage.getSettings());
   const [slides, setSlides] = useState(() => storage.getSlides());
-  const [shortcuts, setShortcuts] = useState(() => storage.getShortcuts());
+  const [shortcuts, setShortcuts] = useState(() => {
+    const existing = storage.getShortcuts();
+    return existing.some(item => item.target === 'question-bank') ? existing : [...existing, {
+      id: 'sc-question-bank', title: 'প্রশ্ন ব্যাংক', titleEnglish: 'Question Bank',
+      iconName: 'BookMarked', badge: 'AI স্মার্ট', color: 'from-fuchsia-600 to-indigo-700',
+      target: 'question-bank', enabled: true
+    }];
+  });
   const [courses, setCourses] = useState(() => storage.getCourses());
   const [mentors, setMentors] = useState(() => storage.getMentors());
   const [notices, setNotices] = useState(() => storage.getNotices());
@@ -542,6 +551,9 @@ export default function App() {
   // Universal Navigation & Shortcut Handler
   const handleNavigate = (target: string) => {
     switch (target) {
+      case 'question-bank':
+        setQuestionBankOpen(true);
+        break;
       case 'home':
         window.scrollTo({ top: 0, behavior: 'smooth' });
         break;
@@ -700,6 +712,7 @@ export default function App() {
 
       <FloatingChatbot />
       <FloatingToolsSuite />
+      {questionBankOpen && <QuestionBank onBack={() => setQuestionBankOpen(false)} />}
 
       {/* Modals */}
       <EnrollModal

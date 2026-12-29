@@ -2,6 +2,7 @@ import React from 'react';
 import { ShortcutItem } from '../../types';
 import {
   BookOpen,
+  BookMarked,
   Bell,
   Calendar,
   Image as ImageIcon,
@@ -25,6 +26,7 @@ interface QuickActionGridProps {
 }
 
 const iconMap: Record<string, React.ReactNode> = {
+  BookMarked: <BookMarked className="w-6 h-6" />,
   BookOpen: <BookOpen className="w-6 h-6" />,
   Bell: <Bell className="w-6 h-6" />,
   Calendar: <Calendar className="w-6 h-6" />,
