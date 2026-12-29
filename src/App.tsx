@@ -15,6 +15,7 @@ import { GallerySection } from './components/home/GallerySection';
 import { FreeResourcesSection } from './components/home/FreeResourcesSection';
 import { FloatingChatbot } from './components/chatbot/FloatingChatbot';
 import { FloatingToolsSuite } from './components/tools/FloatingToolsSuite';
+import { QuestionBank } from './components/questionBank/QuestionBank';
 
 // Modals
 import { EnrollModal } from './components/modals/EnrollModal';
@@ -31,6 +32,7 @@ export default function App() {
   const [language, setLanguage] = useState<'bn' | 'en'>(() => (localStorage.getItem('bs_site_language') as 'bn' | 'en') || 'bn');
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const [isAdminLoginModalOpen, setIsAdminLoginModalOpen] = useState(false);
+  const [questionBankOpen, setQuestionBankOpen] = useState(false);
 
   // App Data States
   const [settings, setSettings] = useState(() => storage.getSettings());
@@ -542,6 +544,9 @@ export default function App() {
   // Universal Navigation & Shortcut Handler
   const handleNavigate = (target: string) => {
     switch (target) {
+      case 'question-bank':
+        setQuestionBankOpen(true);
+        break;
       case 'home':
         window.scrollTo({ top: 0, behavior: 'smooth' });
         break;
@@ -645,7 +650,7 @@ export default function App() {
         onLanguageChange={setLanguage}
       />
 
-      <main className="grow">
+      <main className="grow">\n        {questionBankOpen ? <QuestionBank onBack={() => setQuestionBankOpen(false)} /> : <>
         <HeroSlider
           slides={displaySlides}
           onCtaClick={handleNavigate}
@@ -689,6 +694,7 @@ export default function App() {
         <GallerySection
           gallery={displayGallery}
         />
+        </>}
       </main>
 
       <Footer

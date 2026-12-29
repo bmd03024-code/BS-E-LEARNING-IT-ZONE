@@ -2,6 +2,7 @@ import React from 'react';
 import { ShortcutItem } from '../../types';
 import {
   BookOpen,
+  BookMarked,
   Bell,
   Calendar,
   Image as ImageIcon,
@@ -25,6 +26,7 @@ interface QuickActionGridProps {
 }
 
 const iconMap: Record<string, React.ReactNode> = {
+  BookMarked: <BookMarked className="w-6 h-6" />,
   BookOpen: <BookOpen className="w-6 h-6" />,
   Bell: <Bell className="w-6 h-6" />,
   Calendar: <Calendar className="w-6 h-6" />,
@@ -62,7 +64,7 @@ export const QuickActionGrid: React.FC<QuickActionGridProps> = ({ shortcuts, onA
             </p>
           </div>
           <div className="text-xs font-semibold text-slate-500 hidden sm:block">
-            মোট ১৩টি সরাসরি অ্যাকশন মডিউল
+            মোট {enabledShortcuts.length}টি সরাসরি অ্যাকশন মডিউল
           </div>
         </div>
 
