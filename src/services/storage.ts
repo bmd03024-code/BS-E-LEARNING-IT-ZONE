@@ -1407,7 +1407,11 @@ class StorageService {
     const hasFounder = filtered.some(s => s.target === 'founder');
     const hasIdCard = filtered.some(s => s.target === 'idcard');
     const hasMarksheet = filtered.some(s => s.target === 'marksheet');
+    const hasQuestionBank = filtered.some(s => s.target === 'question-bank');
     const merged = [...filtered];
+    if (!hasQuestionBank) {
+      merged.push({ id: "sc-question-bank", title: "AI প্রশ্ন ব্যাংক", titleEnglish: "AI Question Bank", iconName: "BookMarked", badge: "NEW", color: "from-fuchsia-600 to-indigo-700", target: "question-bank", enabled: true });
+    }
     if (!hasMarksheet) {
       merged.push({ id: "sc-8", title: "ফলাফল ও মার্কশিট", iconName: "BarChart3", badge: "অনলাইন রেজাল্ট", color: "from-indigo-600 to-blue-800", target: "marksheet", enabled: true });
     }
